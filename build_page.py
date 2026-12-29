@@ -105,3 +105,5 @@ function show(){const ok=D.fleet.filter(f=>f[sig][at(L)]>=10),av=f=>ok.length?ok
 $('#lim').value=L;$('#lim').oninput=ev=>{L=+ev.target.value;show()};pills('#sig',['The forecast','Its lower bound'],i=>{sig=i?'lower':'median';show()});show();'''
 for i, (c, b, s) in enumerate(((CSS1, B1, S1), (CSS2, B2, S2), (CSS3, B3, S3))):
     open(P['tabs'][i][0], 'w').write(page({**P, 'css': c}, i, b, s))
+# Same first page under its own address, so link previews are not served from an old cache.
+open('live.html', 'w').write(open('index.html').read().replace(f'content="{P["url"]}"', f'content="{P["url"]}live.html"', 1))
