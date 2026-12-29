@@ -2,7 +2,13 @@
 
 Deep learning forecast of how many cycles a jet engine has left, with a tested range around every forecast. PyTorch, NASA C-MAPSS data.
 
-**Live report:** https://qurban-data.github.io/turbolife/
+**Live dashboard:** https://qurban-data.github.io/turbolife/
+
+[![Live engine](og-1.png)](https://qurban-data.github.io/turbolife/)
+
+| [![Accuracy](og-2.png)](https://qurban-data.github.io/turbolife/accuracy.html) | [![Repair planner](og-3.png)](https://qurban-data.github.io/turbolife/repair.html) |
+|---|---|
+| Accuracy | Repair planner |
 
 ## Results on the 707 official test engines
 
@@ -45,7 +51,7 @@ pip install -r requirements.txt
 ./get_data.sh
 python src/train.py          # about 14 minutes on 2 CPU cores
 python src/train.py --eval   # reuse the saved weights
-python build_page.py
+python src/export.py && python build_page.py
 python -m pytest tests
 ```
 
